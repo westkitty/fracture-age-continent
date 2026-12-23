@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316202e'/%3E%3Cpath d='M10 46 L26 18 L36 32 L44 22 L54 46 Z' fill='%23e6b85c'/%3E%3Ccircle cx='46' cy='16' r='5' fill='%2358d5f0'/%3E%3C/svg%3E" />
+    <title>The Fracture-Age Continent — Vaelora</title>
+  </head>
+  <body>
+    <div id="app">
+      <div id="viewport" aria-label="3D Continent of Vaelora"></div>
+
+      <!-- Top Header HUD -->
+      <header class="hud-top">
+        <div class="brand">
+          <div class="brand-title">THE FRACTURE-AGE CONTINENT</div>
+          <div class="brand-sub" id="age-banner">Age I · Mythic Dawn — Vaelora</div>
+        </div>
+
+        <div class="stats-bar" id="stats-bar">
+          <span class="stat-pill"><strong id="stat-pop">120</strong> Pop</span>
+          <span class="stat-pill"><strong id="stat-stone">40</strong> Stone</span>
+          <span class="stat-pill"><strong id="stat-hubris">0</strong> Hubris</span>
+          <span class="stat-pill"><strong id="stat-ruins">0</strong> Ruins</span>
+        </div>
+
+        <div class="toolbar">
+          <button class="btn-tool" id="btn-audio" title="Toggle Era-Shifting WebAudio">🔇 Audio</button>
+          <button class="btn-tool" id="btn-save" title="Save to IndexedDB">💾 Save</button>
+          <button class="btn-tool" id="btn-export" title="Export World JSON">⬇ JSON</button>
+          <button class="btn-tool" id="btn-import" title="Import World JSON">⬆ Import</button>
+          <input type="file" id="file-import" accept="application/json" hidden />
+          <button class="btn-tool" id="btn-chronicle" title="Toggle Chronicle & Stratigraphy">📜 Chronicle</button>
+          <button class="btn-tool btn-danger-ghost" id="btn-reset" title="Reset Continent">↺ Reset</button>
+        </div>
+      </header>
+
+      <!-- Left Age Action Palette -->
+      <aside class="hud-left" id="action-panel">
+        <div class="panel-header">
+          <span id="panel-age-title">Age I Powers</span>
+          <button class="btn-mini" id="btn-toggle-panel" aria-label="Collapse panel">−</button>
+        </div>
+        <div class="panel-body" id="panel-body">
+          <p class="age-blurb" id="age-blurb"></p>
+          <div class="placement-hint hidden" id="placement-hint"></div>
+          <div class="action-list" id="action-list"></div>
+          <div class="ruin-inspector hidden" id="ruin-inspector"></div>
+        </div>
+      </aside>
+
+      <!-- Right Chronicle & Stratigraphy Drawer -->
+      <aside class="hud-right hidden" id="chronicle-drawer">
+        <div class="panel-header">
+          <span>World Chronicle &amp; Stratigraphy</span>
+          <button class="btn-mini" id="btn-close-chronicle">✕</button>
+        </div>
+        <div class="stratigraphy-box" id="stratigraphy-box"></div>
+        <div class="chronicle-list" id="chronicle-list"></div>
+      </aside>
+
+      <!-- Toast Notification -->
+      <div class="toast hidden" id="toast"></div>
+
+      <!-- Bottom Time-Scrub Atlas Bar -->
+      <footer class="hud-bottom">
+        <div class="atlas-header">
+          <div class="atlas-title">
+            <span class="atlas-badge">TIME-SCRUB ATLAS</span>
+            <span id="atlas-status">Viewing Live Age I · Mythic Dawn</span>
+          </div>
+          <button class="btn-advance" id="btn-advance">Advance to Age II →</button>
+        </div>
+
+        <div class="atlas-scrubber-row">
+          <input
+            type="range"
+            id="time-scrub-slider"
+            min="1"
+            max="5"
+            step="1"
+            value="1"
+            aria-label="Time-Scrub Atlas Age Slider"
+          />
+          <div class="age-ticks" id="age-ticks"></div>
+        </div>
+      </footer>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
