@@ -1,0 +1,6 @@
+node_modules/
+dist/
+artifacts/raw-chronicle.webm
+artifacts/chronicle-audio.wav
+artifacts/audio_events.json
+.DS_Store
